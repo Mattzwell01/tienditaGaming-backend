@@ -25,6 +25,16 @@ public class ManejadorErrores {
         return responder(HttpStatus.CONFLICT, ex.getMessage(), Map.of());
     }
 
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<ErrorApi> credencialesInvalidas(CredencialesInvalidasException ex){
+        return responder(HttpStatus.UNAUTHORIZED, ex.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(CorreoDuplicadoException.class)
+    public ResponseEntity<ErrorApi> correoDuplicado(CorreoDuplicadoException ex){
+        return responder(HttpStatus.CONFLICT, ex.getMessage(), Map.of());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorApi> datosInvalidos(MethodArgumentNotValidException ex){
         Map<String, String> campos = new LinkedHashMap<>();

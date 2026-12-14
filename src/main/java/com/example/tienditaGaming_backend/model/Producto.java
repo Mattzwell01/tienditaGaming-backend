@@ -1,5 +1,6 @@
 package com.example.tienditaGaming_backend.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -31,6 +32,11 @@ public class Producto {
     private String descripcion;
 
     private String imagen;
+
+    // Miniaturas del producto: direcciones separadas por coma.
+    // Si viene vacia, el frontend muestra la imagen principal como miniatura.
+    @Column(length = 1000)
+    private String galeria;
 
     public Producto() {
     }
@@ -98,5 +104,13 @@ public class Producto {
 
     public void setImagen(String imagen) {
         this.imagen = imagen;
+    }
+
+    public String getGaleria() {
+        return galeria;
+    }
+
+    public void setGaleria(String galeria) {
+        this.galeria = galeria;
     }
 }

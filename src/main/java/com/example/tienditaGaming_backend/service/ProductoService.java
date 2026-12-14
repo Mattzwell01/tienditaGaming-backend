@@ -29,6 +29,10 @@ public class ProductoService {
 
     public Producto crear(Producto producto){
         producto.setId(null);
+        // Si el producto nuevo no trae galeria, su propia imagen hace de miniatura.
+        if(producto.getGaleria()==null || producto.getGaleria().isBlank()){
+            producto.setGaleria(producto.getImagen());
+        }
         return repository.save(producto);
     }
 
