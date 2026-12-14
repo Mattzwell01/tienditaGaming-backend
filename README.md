@@ -54,6 +54,36 @@ El token viaja en el encabezado `Authorization: Bearer <token>`. Las sesiones vi
 **en memoria** y vencen a las 8 horas: al reiniciar el backend hay que volver a
 iniciar sesión.
 
+### Permisos
+El guard `GuardAdmin` (config/GuardAdmin.java) exige una sesión de **administrador**:
+
+| Ruta | Sin token | Con token de cliente | Con token de administrador |
+|---|---|---|---|
+| `GET /api/productos` | 200 (catálogo público) | 200 | 200 |
+| `POST`/`PUT`/`DELETE /api/productos` | 401 | 403 | permitido |
+| `/api/usuarios` (todo) | 401 | 403 | permitido |
+
+Se prueba así:
+
+```bash
+# sin token -> 401
+curl -i -X POST -H 'Content-Type: application/json' \
+  -d '{"nombre":"Prueba","categoria":"accesorio","precio":1000,"stock":1}' \
+  http://localhost:8080/api/productos
+
+# con token de administrador -> 201
+TOKEN=$(curl -s -H 'Content-Type: application/json' \
+  -d '{"correo":"admin@duoc.cl","password":"Admin123"}' \
+  http://localhost:8080/api/auth/login | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])')
+
+curl -i -X POST -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
+  -d '{"nombre":"Prueba","categoria":"accesorio","precio":1000,"stock":1}' \
+  http://localhost:8080/api/productos
+```
+
+> El preflight `OPTIONS` del navegador queda libre a propósito: no lleva credenciales y
+> bloquearlo impide que el navegador envíe la petición real.
+
 ### Usuarios (panel de administración)
 | Método | Ruta | Descripción |
 |---|---|---|
